@@ -1,8 +1,10 @@
 # KidsCam firmware patcher
 
-A small offline Python tool for the **SBY-P142-H9-251211** thermal-print camera.
-It fixes three microSD bugs in a copy of a supported SPI flash dump.
-Bring your own dump. This repository contains no firmware, boot ROM, camera assets or SD images.
+This offline Python tool fixes three microSD bugs in firmware `SBY-P142-H9-251211`
+for the **Hangrui H9** instant-print camera. It patches a copy of your SPI flash dump
+and leaves the original intact.
+
+This repository contains no firmware, boot ROM, camera assets or SD images.
 
 **Tested in the Unicorn-based camera emulator.** Physical hardware testing is still pending.
 Keep a verified backup. The output is a full 4 MiB SPI image. Do not use it as an SD-card update.
@@ -27,9 +29,14 @@ The script does not connect to a camera, access a flash programmer or upload any
 
 ## Compatibility
 
-Only the exact **4,194,304-byte** image below is supported. A matching version
-label alone is insufficient. Even different saved settings or artwork can change
-the full-image digest. If the digest differs, the tool stops without creating an output.
+The reference camera matches this [Hangrui instant-print camera on Amazon.de](https://www.amazon.de/dp/B0F2HKNVZN/)
+(ASIN `B0F2HKNVZN`). [Retailer specifications for that ASIN](https://www.ubuy.kr/en/productde/R3IL005KK-hangrui-children-s-camera-instant-camera-14mp-instant-camera-children-with-32g-card-printing-paper-1080p-camera-children-instant-print)
+list the model as **H9**. You can find the firmware version in the camera's settings menu.
+
+Only the exact **4,194,304-byte** original image below is supported. Even if the
+model and firmware version match, saved settings or artwork can change the
+full-image digest. Run `--check` on your dump first. If the digest differs,
+the tool stops without creating an output.
 
 | Image | SHA-256 |
 | --- | --- |
