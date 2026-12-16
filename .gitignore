@@ -1,0 +1,7 @@
+# Only project sources and documentation belong here.
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/patch.py
+!/test_patch.py
